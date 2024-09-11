@@ -9,7 +9,7 @@ $credential = New-Object pscredential 'navcom', $securePassword
 $dbCred = New-Object pscredential 'docker_dorado', (ConvertTo-SecureString -String 'fds94fSDF0D3$' -AsPlainText -Force)
 $auth = 'UserPassword'
 $artifactUrl = Get-BcArtifactUrl -type 'Sandbox' -country 'w1' -version '23.1.0.0' -select 'Closest'
-$licenseFile = 'C:\License\NAV.COM Dev 23 2024-05-27.bclicense'
+$licenseFile = 'C:\License\NAV.COM Dev 23 2024-08-19.bclicense'
 New-BcContainer `
     -accept_eula `
     -containerName $containerName `
@@ -57,10 +57,11 @@ New-BcContainerBcUser `
     -databaseCredential $dbCred
 
 Publish-BcContainerApp -containerName $containerName -appFile "C:\Install\Apps\NAV.COM_VFS_1.3.0.0.app" -skipVerification -syncMode Add -sync -upgrade
-Publish-BcContainerApp -containerName $containerName -appFile "C:\Install\Apps\Polish Localization_6.1.1.1_runtime_23.1.13431.14216.app" -skipVerification -syncMode Add -sync -upgrade
+Publish-BcContainerApp -containerName $containerName -appFile "C:\Install\Apps\Polish Localization_7.0.3.10_runtime_23.1.13431.13812.app" -skipVerification -syncMode Add -sync -upgrade
 Publish-BcContainerApp -containerName $containerName -appFile "C:\Install\Apps\Electronic Banking Base App_4.2.0.1_runtime_23.1.13431.13846.app" -skipVerification -syncMode Add -sync -upgrade
 Publish-BcContainerApp -containerName $containerName -appFile "C:\Install\Apps\Electronic Banking Extension PL_6.3.0.6_runtime_23.1.13431.13846.app" -skipVerification -syncMode Add -sync -upgrade
 Publish-BcContainerApp -containerName $containerName -appFile "C:\Install\Apps\Microsoft__Exclude_ReportLayouts.app" -skipVerification -syncMode Add -sync -install
+Publish-BcContainerApp -containerName $containerName -appFile "C:\Install\Apps\Microsoft_Intrastat Core_23.1.app" -skipVerification -syncMode Add -sync -install
 
 Import-BcContainerLicense -containerName $containerName -licenseFile $licenseFile -restart
 

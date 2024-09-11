@@ -9,7 +9,7 @@ $credential = New-Object pscredential 'navcom', $securePassword
 $dbCred = New-Object pscredential 'docker_raiffeisen', (ConvertTo-SecureString -String 'ds0ar43RFDs@A!dg' -AsPlainText -Force)
 $auth = 'UserPassword'
 $artifactUrl = Get-BcArtifactUrl -type 'Sandbox' -country 'pl' -version '23.3.14876.15024' -select 'Closest'
-$licenseFile = 'C:\License\NAV.COM Dev 23 2024-03-06.bclicense'
+$licenseFile = 'C:\License\NAV.COM Dev 23 2024-08-19.bclicense'
 New-BcContainer `
     -accept_eula `
     -containerName $containerName `

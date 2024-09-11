@@ -7,10 +7,10 @@ $basePort = 10090
 $password = 'N@vC)m'
 $securePassword = ConvertTo-SecureString -String $password -AsPlainText -Force
 $credential = New-Object pscredential 'navcom', $securePassword
-$dbCred = New-Object pscredential 'docker_progress', (ConvertTo-SecureString -String 'fsdgdvcx4f' -AsPlainText -Force)
+$dbCred = New-Object pscredential 'docker_progress', (ConvertTo-SecureString -String '4odl#fd#xC' -AsPlainText -Force)
 $auth = 'UserPassword'
-$artifactUrl = Get-BcArtifactUrl -type 'Sandbox' -country 'pl' -version '24.1.0.0' -select 'Closest'
-$licenseFile = 'C:\License\NAV.COM Dev 23 2024-05-27.bclicense'
+$artifactUrl = Get-BcArtifactUrl -type 'Sandbox' -country 'pl' -version '24.4.0.0' -select 'Closest'
+$licenseFile = 'C:\License\NAV.COM Dev 23 2024-08-19.bclicense'
 New-BcContainer `
     -accept_eula `
     -containerName $containerName `
@@ -25,32 +25,8 @@ New-BcContainer `
     -memoryLimit 4G `
     -includeAL `
     -updateHosts:$false `
-    -enableTaskScheduler:$false `
-    -WebClientPort $basePort `
-	-ManagementServicesPort ($basePort+1) `
-	-ClientServicesPort ($basePort+2) `
-	-SoapServicesPort ($basePort+3) `
-	-ODataServicesPort ($basePort+4) `
-	-DeveloperServicesPort ($basePort+5) `
-    -PublicDnsName "$($containerName).bc.nav.com.pl" `
-    -PublishPorts @($basePort,($basePort+1),($basePort+2),($basePort+3),($basePort+4),($basePort+5)) `
-    -myScripts @('C:\Install\AdditionalSetup.ps1')
-New-BcContainer `
-    -accept_eula `
-    -containerName $containerName `
-    -credential $credential `
-    -auth $auth `
-    -artifactUrl $artifactUrl `
-    -imageName $containerName `
-    -multitenant:$false `
-    -assignPremiumPlan `
-    -licenseFile $licenseFile `
-    -isolation 'process' `
-    -memoryLimit 3G `
-    -includeAL `
-    -updateHosts:$false `
     -databaseServer '192.168.2.2' `
-    -databaseName 'k_rf_2017_3_BC23' `
+    -databaseName 'k_progress_BC24_1' `
     -databaseCredential $dbCred `
     -enableTaskScheduler:$false `
     -WebClientPort $basePort `
